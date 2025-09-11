@@ -16,7 +16,7 @@ import { Separator } from '@/components/ui/separator';
 import { Loader2, RefreshCcw } from 'lucide-react';
 import MessageCard from '@/components/MessageCard';
 
-const page = () => {
+const Page = () => {
 
   const [messages,setMessages]=useState<Messages[]>([]);
   const [isLoading,setIsLoading]=useState(false);
@@ -167,4 +167,4 @@ const page = () => {
   )
 }
 
-export default page
+export default Page

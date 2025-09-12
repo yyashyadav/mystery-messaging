@@ -1,8 +1,8 @@
 import mongoose,{Schema,Document} from "mongoose";
 
-export interface Messages extends Document{
-    content:string;
-    createdAt:Date;
+export interface Messages extends Document {
+    content: string;
+    createdAt: Date;
 }
 
 const MessageSchema:Schema<Messages> = new Schema({

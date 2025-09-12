@@ -14,7 +14,7 @@ type MessageCardProps={
     onMessageDelete:(messageId:string)=> void
 };
 
-const MessageCard = ({message,onMessageDelete}:MessageCardProps) => {
+export function MessageCard ({message,onMessageDelete}:MessageCardProps) {
     const handleDeleteConfirm=async()=>{
         const response=await axios.delete<ApiResponse>(`/api/delete-message/${message._id}`)
         toast.success("Message Delete Successfully")
@@ -54,4 +54,3 @@ const MessageCard = ({message,onMessageDelete}:MessageCardProps) => {
   )
 }
 
-export default MessageCard

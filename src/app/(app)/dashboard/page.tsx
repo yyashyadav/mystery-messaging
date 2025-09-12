@@ -14,9 +14,9 @@ import { Button } from '@/components/ui/button';
 import { Switch } from "@/components/ui/switch"
 import { Separator } from '@/components/ui/separator';
 import { Loader2, RefreshCcw } from 'lucide-react';
-import MessageCard from '@/components/MessageCard';
+import { MessageCard }from '@/components/MessageCard';
 
-const Page = () => {
+const UserDashboard = () => {
 
   const [messages,setMessages]=useState<Messages[]>([]);
   const [isLoading,setIsLoading]=useState(false);
@@ -148,23 +148,27 @@ const Page = () => {
         }
       </Button>
       <div className='mt-4 grid grid-cols-1 md:grid-cols-2 gap-6'>
-          {
-            messages.length >0 ?(
-              messages.map((message,index)=>(
+        {
+          messages.length > 0 ? (
+            messages.map((message, index) => {
+              const msgWithId = message as Messages & { _id: string };
+              return (
                 <MessageCard
-                  key={String((message as any)._id)}
-                  message={message}
+                  key={msgWithId._id}
+                  message={msgWithId}
                   onMessageDelete={handleDeleteMessages}
                 />
-              ))
-            ):(
-              <p>No Message to Display.</p>
-            )
-          }
+              );
+            })
+          ) : (
+            <p>No Message to Display.</p>
+          )
+        }
       </div>
+
 
     </div>
   )
 }
 
-export default Page
+export default UserDashboard

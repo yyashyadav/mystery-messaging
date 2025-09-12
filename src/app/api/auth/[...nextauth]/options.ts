@@ -19,37 +19,56 @@ export const authOptions:NextAuthOptions={
                 email: { label: "Email", type: "text", placeholder: "example@gmail.com" },
                 password: { label: "Password", type: "password" }
             },
-            async authorize(credentials:any ):Promise<any>{
+            async authorize(
+                credentials: { email?: string; password?: string; identifier?: string } | undefined
+            ): Promise<import('next-auth').User | null> {
                 // You need to provide your own logic here that takes the credentials
                 // submitted and returns either a object representing a user or value
                 // that is false/null if the credentials are invalid.
                 await dbConnect();
                 try {
+                    const identifier = credentials?.identifier ?? credentials?.email ?? '';
+                    const password = credentials?.password ?? '';
+
+                    if (!identifier || !password) {
+                        return null;
+                    }
+
                     //first we get the user from database
                    const user= await UserModel.findOne({
                         $or:[
-                            { email: credentials.identifier },
-                        { username: credentials.identifier }
+                            { email: identifier },
+                        { username: identifier }
                         ]
                     });
                     //now we gonna check weather the user exist with this email
                     if(!user){
-                        throw new Error('No user find with this email')
+                        return null;
                     }
                     //now we check another condition that weather user is verified or not
                     if(!user.isVerified){
-                        throw new Error("Please first verified your account before  login");
+                        return null;
                     }
                     //now we gonna start matching the password
-                    const isPasswordCorrect=await bcrypt.compare(credentials.password,user.password);
-                    if(isPasswordCorrect){
-                        return user;
+                    const isPasswordCorrect=await bcrypt.compare(password,user.password);
+                    if(!isPasswordCorrect){
+                        return null;
                     }
-                    else{
-                        throw new Error("Incorrect Password");
-                    }
-                } catch (err:any) {
-                    throw new Error(err);
+
+                    // Return a NextAuth-compatible user object with extra fields for callbacks
+                    const nextAuthUser = {
+                        id: String(user._id),
+                        email: user.email ?? null,
+                        name: user.username ?? null,
+                        _id: String(user._id),
+                        isVerified: user.isVerified,
+                        isAcceptingMessages: user.isAcceptingMessages,
+                        username: user.username,
+                    } as unknown as import('next-auth').User;
+
+                    return nextAuthUser;
+                } catch (err: unknown) {
+                    return null;
                 }
             }
         })

@@ -2,11 +2,13 @@ import dbConnect from "@/lib/dbConnect";
 import UserModel from "@/model/User.Model";
 import { getServerSession, User } from "next-auth";
 import { authOptions } from "../../auth/[...nextauth]/options";
+import { NextRequest } from "next/server";
 
 
 
-export async function DELETE(request:Request,{params}:{params:{messageid:string}}){
-    const messageId=params.messageid;
+export async function DELETE(request: NextRequest, context: { params: Promise<{ messageid: string }> }){
+    const { messageid } = await context.params;
+    const messageId = messageid;
     await dbConnect();
     const session=await getServerSession(authOptions);
     const user:User= session?.user as User;

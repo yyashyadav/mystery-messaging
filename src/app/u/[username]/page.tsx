@@ -172,7 +172,7 @@ export default function SendMessage() {
                 </Button>
               ))
             ) : (
-              <p className="text-sm text-muted-foreground">No suggestions yet. Click "Suggest Messages".</p>
+              <p className="text-sm text-muted-foreground">No suggestions yet</p>
             )}
           </CardContent>
         </Card>
